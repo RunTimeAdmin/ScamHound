@@ -1,0 +1,10 @@
+# Long Tail needs only these. (The main ScamHound app has its own list in ../requirements.txt.)
+requests>=2.32
+python-dotenv>=1.0
+fastapi>=0.110
+uvicorn>=0.29
+# Optional: only for the AI-written memo
+anthropic>=2.0
+# Tests
+pytest>=8.0
+httpx>=0.25
