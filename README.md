@@ -2,6 +2,10 @@
 
 AI-powered rug pull detection system for Solana tokens. Aggregates on-chain data from multiple sources, scores risk using AI (Claude or DeepSeek), and delivers results through a real-time dashboard.
 
+## New: Long Tail due-diligence agent (Dec 2026)
+
+[`longtail/`](longtail/README.md) is a separate, self-contained agent built for the CoinGecko x Superteam Long Tail hackathon. It needs only a CoinGecko API key, verifies key checks directly on Solana, and cites every number it reports. See [longtail/README.md](longtail/README.md).
+
 ## Features
 
 - **Multi-LLM Scoring** — Choose between Anthropic Claude or DeepSeek for AI risk analysis

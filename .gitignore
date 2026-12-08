@@ -34,3 +34,6 @@ test_*.py
 # Database
 *.sqlite
 *.sqlite3
+longtail/watch_state.json
+longtail/.env
+longtail/.venv/
