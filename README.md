@@ -1,10 +1,35 @@
 # ScamHound 🐕
 
-AI-powered rug pull detection system for Solana tokens. Aggregates on-chain data from multiple sources, scores risk using AI (Claude or DeepSeek), and delivers results through a real-time dashboard.
+Rug-risk checks for Solana tokens that show where every number came from. Each figure in a report carries a tag like `[F14]` that points to the API call behind it. The mint account gets read straight from Solana, so mint authority, freeze authority and Token-2022 extensions such as a permanent delegate come from the chain, not from an aggregator.
 
-## New: Long Tail due-diligence agent (Dec 2026)
+An AI can write the summary, but it never picks the numbers. A grounding check re-reads the AI draft and throws it out if it holds one figure that isn't in the evidence, or a number with no citation. The tests feed it "This token will 10x to $5.00 soon [F1]" and it falls back to the template memo. When too few checks have data, the score says UNKNOWN instead of safe.
 
-[`longtail/`](longtail/README.md) is a separate, self-contained agent built for the CoinGecko x Superteam Long Tail hackathon. It needs only a CoinGecko API key, verifies key checks directly on Solana, and cites every number it reports. See [longtail/README.md](longtail/README.md).
+A run on the built-in sample (CoinGecko's documentation example, no key needed):
+
+```
+$ python -m longtail scan --sample
+*** SAMPLE DATA (CoinGecko docs examples, not a live reading) ***
+
+Wojak (WOJAK): Low risk on the checks we could run (score 20/100, 71% of checks had data).
+...
+Red flags:
+- MEDIUM: Top 10 wallets hold a large share. The top 10 holders own 32.95% [F14] of supply.
+- MEDIUM: Developer still holds supply. The developer wallet holds 10.72% [F17].
+...
+Grounding check: PASSED (11 numbers checked, memo by template)
+
+Evidence:
+  ...
+  [F14] Top 10 holders share: 32.95%   <- CoinGecko API (docs example) GET /onchain/networks/solana/tokens/8J69…pump/info
+  [F17] Developer wallet holding: 10.72%   <- CoinGecko API (docs example) GET /onchain/networks/solana/tokens/8J69…pump/info
+```
+
+That agent lives in [`longtail/`](longtail/README.md). It was built for the CoinGecko x Superteam Long Tail hackathon and needs only a CoinGecko API key. The original app in `scamhound/` watches new tokens from Bags.fm, pump.fun, LetsBonk and Moonshot, scores them with Claude or DeepSeek, then applies rule-based weights and a floor when diligence data is missing. It serves a live dashboard, a tiered API and an embeddable risk badge. Both are screens, not audits, and neither is financial advice.
+
+```bash
+pip install -r longtail/requirements.txt
+python -m longtail scan --sample          # no key needed
+```
 
 ## Features
 
