@@ -202,7 +202,9 @@ def test_check_wallet_clustering_detects_shared_funding_source():
         "get_wallet_transaction_history",
         side_effect=_history,
     ):
-        result = helius_client.check_wallet_clustering(["w1", "w2", "w3"])
+        result = helius_client.check_wallet_clustering(
+            [{"address": "w1"}, {"address": "w2"}, {"address": "w3"}]
+        )
 
     assert result["clustered_wallets"] == 2
     assert result["clustering_score"] == 0.67
@@ -210,7 +212,7 @@ def test_check_wallet_clustering_detects_shared_funding_source():
 
 def test_check_wallet_clustering_limits_analysis_to_top_ten_wallets():
     """Clustering analysis should only query the first 10 holder wallets."""
-    wallets = [f"w{i}" for i in range(12)]
+    wallets = [{"address": f"w{i}"} for i in range(12)]
 
     with patch.object(
         helius_client,
